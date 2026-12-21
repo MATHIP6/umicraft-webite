@@ -1,4 +1,7 @@
 {
   "config": "GTX 1660 · distance de rendu 16 · 1280×720 · bench-flight",
-  "umicraft": 842.5
+  "umicraft": 842.5,
+  "multiplier": 3,
+  "yoursMax": 600,
+  "yoursDefault": 150
 }

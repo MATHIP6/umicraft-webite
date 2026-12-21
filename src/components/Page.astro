@@ -28,7 +28,7 @@ const icons = {
 const marquee = ['wgpu', 'Rust', 'Vulkan', 'DirectX 12', 'Metal', 'Protocol 47', 'Minecraft 1.8.x', 'Zero Mutex', 'Multithreaded mesher', 'Cave culling', 'Multi-draw indirect', 'MIT / Apache-2.0'];
 const i18nJs = JSON.stringify({
   dlLinux: t.dlLinux, copy: t.copy, copied: t.copied, fps: t.fps,
-  ratioTpl: t.ratio('@@'), hintTpl: t.chHintN('@@'), lang,
+  hintTpl: t.chHintN('@@'), lang,
 });
 ---
 <!doctype html>
@@ -114,22 +114,21 @@ const i18nJs = JSON.stringify({
     <div class="stat"><b class="grad">0</b><span>{t.s3}</span></div>
   </div>
 
-  <div class="fps rv" id="fps" data-u={bench.umicraft}>
-    <header><h3>{t.cmpH}</h3><p>{t.cmpHint}</p></header>
+  <div class="fps rv" id="fps" data-k={bench.multiplier} data-max={bench.yoursMax}>
+    <header><h3>{t.cmpH(bench.multiplier)}</h3><p>{t.cmpHint}</p></header>
     <div class="row u">
       <label>Umicraft</label>
-      <div class="track"><div class="fill"></div></div>
-      <output id="fps-u">{fmt(bench.umicraft)} FPS</output>
+      <div class="track"><div class="fill" id="fps-ufill" style={`width:${100 * bench.yoursDefault / bench.yoursMax}%`}></div></div>
+      <output id="fps-u">{bench.yoursDefault * bench.multiplier} FPS</output>
     </div>
     <div class="row">
       <label for="fps-in">{t.yours}</label>
-      <div class="track"><div class="fill" id="fps-fill"></div>
-        <input id="fps-in" type="range" min="10" max={Math.round(bench.umicraft)} step="1" value="280" aria-describedby="fps-ratio" />
+      <div class="track"><div class="fill" id="fps-fill" style={`width:${100 * bench.yoursDefault / bench.yoursMax / bench.multiplier}%`}></div>
+        <input id="fps-in" type="range" min="0" max={bench.yoursMax} step="1" value={bench.yoursDefault} style={`width:${100 / bench.multiplier}%`} />
       </div>
-      <output id="fps-y">280 FPS</output>
+      <output id="fps-y">{bench.yoursDefault} FPS</output>
     </div>
-    <small id="fps-ratio" aria-live="polite"></small>
-    <small>{t.cmpNote} <code>docs/perf-log.md</code> ({bench.config}). {t.cmpNote2}</small>
+    <small>{t.cmpNote} <code>docs/perf-log.md</code> : {fmt(bench.umicraft)} FPS ({bench.config}).</small>
   </div>
 </section>
 
@@ -278,12 +277,14 @@ const i18nJs = JSON.stringify({
     addEventListener('scroll', upd, { passive: true }); upd();
   }
   // fps
-  const U = +$('#fps').dataset.u, inp = $('#fps-in');
+  const K = +$('#fps').dataset.k, M = +$('#fps').dataset.max, inp = $('#fps-in');
   const upF = () => {
-    const v = +inp.value, p = (v - inp.min) / (inp.max - inp.min) * 100;
-    $('#fps-fill').style.width = 'calc(12px + ' + p + ' * (100% - 24px) / 100)';
+    const v = +inp.value, p = v / M * 100;
+    // The thumb runs over the first 1/K of the track; its centre spans [12px, w/K - 12px].
+    $('#fps-fill').style.width = 'calc((12px + ' + p + ' * (100% / ' + K + ' - 24px) / 100))';
+    $('#fps-ufill').style.width = 'calc(' + K + ' * (12px + ' + p + ' * (100% / ' + K + ' - 24px) / 100))';
     $('#fps-y').textContent = v + ' ' + T.fps;
-    $('#fps-ratio').textContent = T.ratioTpl.replace('@@', (U / v).toFixed(1).replace('.', T.lang === 'fr' ? ',' : '.'));
+    $('#fps-u').textContent = (v * K) + ' ' + T.fps;
   };
   inp.addEventListener('input', upF); upF();
   // tabs
