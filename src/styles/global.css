@@ -79,7 +79,7 @@ code{font-family:var(--mono);color:var(--text2);font-size:.92em}
 .frame .bar{display:flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-bottom:1px solid var(--line);background:#0c0a14}
 .frame .bar i{width:10px;height:10px;border-radius:50%;background:#2a2542}
 .frame .bar span{margin-left:auto;margin-right:auto;font:12px var(--mono);color:var(--dim)}
-.frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 40%}
+.frame img{width:100%;aspect-ratio:16/9;object-fit:cover}
 .floaty{position:absolute;border:1px solid var(--line2);background:#0e0b1acc;backdrop-filter:blur(12px);border-radius:12px;padding:12px 16px;text-align:left;font-size:13px;color:var(--muted)}
 .floaty b{display:block;font:600 26px var(--sans);letter-spacing:-.03em;color:var(--text)}
 .floaty.a{left:-28px;bottom:14%}.floaty.b{right:-28px;top:20%}
