@@ -1,6 +1,6 @@
 # Umicraft — site vitrine
 
-Site statique Astro (une page, JS minimal). Thème violet du client.
+Site statique Astro (JS minimal), thème violet du client. Bilingue : anglais par défaut (`/`), français (`/fr/`). Les textes sont dans `src/i18n.ts`, la page dans `src/components/Page.astro`.
 
 ```
 pnpm install

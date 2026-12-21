@@ -197,3 +197,4 @@ footer nav{display:flex;gap:20px}footer nav a:hover{color:var(--text)}
 .nojs .rv{opacity:1;transform:none}
 @media(max-width:480px){.cta .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+.btn.lang{padding:0 12px;font-size:13px}
