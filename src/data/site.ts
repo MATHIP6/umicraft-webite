@@ -8,15 +8,13 @@ export const links = {
   flatpak: `${REL}/umicraft-launcher-linux-x86_64.flatpak`,
 };
 
-// Source : crates/umicraft-builtin-mods/src/mods/
+// Source: crates/umicraft-builtin-mods/src/mods/ in the umicraft repository.
 export const mods = [
   ['Keystrokes', 'HUD'], ['CPS', 'HUD'], ['FPS', 'HUD'], ['Ping', 'HUD'],
   ['Coordinates', 'HUD'], ['Direction HUD', 'HUD'], ['Armor Status', 'HUD'], ['Potion Effects', 'HUD'],
   ['Combo Counter', 'PvP'], ['Toggle Sprint', 'PvP'], ['Legacy Animations', 'PvP'], ['No Hurt Cam', 'PvP'],
-  ['Zoom', 'Confort'], ['Fullbright', 'Confort'],
-  ['Motion Blur', 'Visuel'], ['Skin Layers 3D', 'Visuel'], ['Capes', 'Visuel'], ['HUD Style', 'Visuel'],
+  ['Zoom', 'Comfort'], ['Fullbright', 'Comfort'],
+  ['Motion Blur', 'Visual'], ['Skin Layers 3D', 'Visual'], ['Capes', 'Visual'], ['HUD Style', 'Visual'],
   ['Scoreboard', 'Interface'], ['Better F3', 'Interface'], ['WorldEdit CUI', 'Build'],
 ] as const;
 
-// Mesures réelles : docs/perf-log.md (bench-flight, GTX 1660, rayon 16, 30/11/2026).
-export const bench = { umicraft: 842.5, label: 'GTX 1660 · distance de rendu 16 · 1280×720' };

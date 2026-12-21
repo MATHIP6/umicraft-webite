@@ -128,7 +128,7 @@ const i18nJs = JSON.stringify({
       </div>
       <output id="fps-y">{bench.yoursDefault} FPS</output>
     </div>
-    <small>{t.cmpNote} <code>docs/perf-log.md</code> : {fmt(bench.umicraft)} FPS ({bench.config}).</small>
+    <small>{t.cmpNote(fmt(bench.umicraft), bench)}</small>
   </div>
 </section>
 
