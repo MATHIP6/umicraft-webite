@@ -29,3 +29,14 @@ Toutes les images de `public/img/` sont des rendus offscreen du client Umicraft 
 - En jeu (`world`, `terrain`) : serveur Paper/Panda 1.8.8 local, `online-mode=false`, `view-distance: 12` dans `spigot.yml`, seed `3927834`, `time set 6000`. Une plateforme en blocs barrière (invisibles) sous le joueur, puis `tp umicraft 246.5 108 249.5 85 20` pendant que le client tourne avec `127.0.0.1 25600 --view-distance 12 --collect-secs 30 --width 1920 --height 1080 --screenshot out.png`.
 
 L'ancienne spec est dans `work/Umicraft-site-spec.md`.
+
+## Docker
+
+Image multi-étapes : build Astro (Node 22 + pnpm), puis nginx non-root sur le port 8080 (gzip, cache long sur `/_astro/`, en-têtes de sécurité, healthcheck).
+
+```
+docker build -t umicraft-website .
+docker run -d -p 8080:8080 umicraft-website
+# servi sous un sous-chemin :
+docker build --build-arg SITE_BASE=/umicraft/ -t umicraft-website .
+```

@@ -12,5 +12,6 @@
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/geist-mono": "^5.3.1",
     "astro": "^5.0.0"
-  }
+  },
+  "packageManager": "pnpm@12.29.0"
 }
