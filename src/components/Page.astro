@@ -123,7 +123,7 @@ const i18nJs = JSON.stringify({
     </div>
     <div class="row">
       <label for="fps-in">{t.yours}</label>
-      <div class="track"><div class="fill" id="fps-fill"></div><div class="knob" id="fps-knob"></div>
+      <div class="track"><div class="fill" id="fps-fill"></div>
         <input id="fps-in" type="range" min="10" max={Math.round(bench.umicraft)} step="1" value="280" aria-describedby="fps-ratio" />
       </div>
       <output id="fps-y">280 FPS</output>
@@ -280,8 +280,8 @@ const i18nJs = JSON.stringify({
   // fps
   const U = +$('#fps').dataset.u, inp = $('#fps-in');
   const upF = () => {
-    const v = +inp.value, p = v / U * 100;
-    $('#fps-fill').style.width = p + '%'; $('#fps-knob').style.left = p + '%';
+    const v = +inp.value, p = (v - inp.min) / (inp.max - inp.min) * 100;
+    $('#fps-fill').style.width = 'calc(12px + ' + p + ' * (100% - 24px) / 100)';
     $('#fps-y').textContent = v + ' ' + T.fps;
     $('#fps-ratio').textContent = T.ratioTpl.replace('@@', (U / v).toFixed(1).replace('.', T.lang === 'fr' ? ',' : '.'));
   };
