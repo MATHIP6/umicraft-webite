@@ -63,16 +63,11 @@ code{font-family:var(--mono);color:var(--text2);font-size:.92em}
 .hero::after{content:"";position:absolute;inset:0 0 auto;height:700px;z-index:-1;opacity:.5;
   background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:56px 56px;
   -webkit-mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 0%,#000,transparent)}
-.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:999px;padding:6px 14px 6px 8px;font-size:13px;color:var(--text2);background:#ffffff05}
-.pill b{font:500 11px var(--mono);letter-spacing:.04em;background:var(--accent-bg);color:var(--accent3);height:20px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center}
-.pill i{font-style:normal;color:var(--dim)}
-.hero h1{font-size:clamp(46px,8vw,112px);line-height:.96;letter-spacing:-.05em;margin:28px auto 26px;max-width:1000px}
+.hero h1{font-size:clamp(46px,8vw,112px);line-height:.96;letter-spacing:-.05em;margin:0 auto 26px;max-width:1000px}
 .hero .lead{margin:0 auto}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
 .sub{margin-top:18px;font-size:14px;color:var(--dim)}
 .sub a{text-decoration:underline;text-underline-offset:3px}
-.chips{display:flex;gap:8px 18px;justify-content:center;flex-wrap:wrap;margin-top:26px;font:13px var(--mono);color:var(--muted)}
-.chips span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;box-shadow:0 0 10px var(--accent)}
 .shot{position:relative;margin:72px auto 0;max-width:1100px;perspective:1600px}
 .shot::before{content:"";position:absolute;inset:6% 4% -6%;background:var(--accent);filter:blur(90px);opacity:.28;z-index:-1;border-radius:40px}
 .frame{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--surface);transform:rotateX(var(--rx,0deg));transition:transform .2s ease-out;box-shadow:0 40px 100px -30px #000}
